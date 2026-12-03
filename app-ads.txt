@@ -168,3 +168,8 @@ zmaticoo.com, 5135195, RESELLER
 inmobi.com, 15f7de92b8ab4a4dbe4b06ad2b54e015, DIRECT, 83e75a7ae333ca9d
 # Liftoff Monetize
 vungle.com, 6b0772d8f083cd331333c6af, DIRECT, c107d686becd2d77
+openx.com, 673179302, DIRECT, 6a698e2ec38604c6
+smartadserver.com, 4194-OB, RESELLER, 060d053dcf45cbf3
+smartadserver.com, 4194, RESELLER, 060d053dcf45cbf3
+sharethrough.com, 4194-OB, RESELLER, 060d053dcf45cbf3
+sharethrough.com, 4194, RESELLER, 060d053dcf45cbf3
