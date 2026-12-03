@@ -38,18 +38,20 @@ footer a{color:var(--mute)}
 <footer>Contact: <a href="mailto:trsirgames@gmail.com">trsirgames@gmail.com</a></footer>
 </main>
 <script>
-// Add a game: one entry here + its 192px icon in assets/games/. Newest first.
+// Add a game: one entry here + its 192px icon in assets/games/. Shown in this order.
 var GAMES = [
+  {id: 'com.sir.convoyrush', icon: 'convoyrush.png', name: 'Convoy Rush',
+   text: 'Jump from truck to truck across a speeding convoy. Don’t touch the ground!'},
+  {id: 'com.sir.kickstorm', icon: 'kickstorm.png', name: 'Kickstorm: Door Kick Action',
+   text: 'Kick doors, send goons flying! First-person ragdoll brawler, playable offline.'},
+  {id: 'com.onur.pressingUnderPressure', icon: 'pressingunderpressure.png', name: 'Pressing Under Pressure',
+   text: 'One button. Dozens of tricky commands. Keep your nerve and don’t press wrong.'},
   {id: 'com.sirgames.nightclub', icon: 'nightclub.png', name: 'Nightclub Simulator: Bar & DJ',
    text: 'Run your own nightclub: mix drinks, play DJ, check IDs and grow your club.'},
   {id: 'com.sirgames.clutchkings', icon: 'clutchkings.png', name: 'Clutch Kings',
    text: 'Run your own esports team. Sign stars, pick the map, call the buy and win the Major.'},
   {id: 'com.sir.overexposed', icon: 'overexposed.png', name: 'Overexposed',
-   text: 'Snap a photo, step inside it. Bend impossible rooms with your camera.'},
-  {id: 'com.sir.convoyrush', icon: 'convoyrush.png', name: 'Convoy Rush',
-   text: 'Jump from truck to truck across a speeding convoy. Don’t touch the ground!'},
-  {id: 'com.onur.pressingUnderPressure', icon: 'pressingunderpressure.png', name: 'Pressing Under Pressure',
-   text: 'One button. Dozens of tricky commands. Keep your nerve and don’t press wrong.'}
+   text: 'Snap a photo, step inside it. Bend impossible rooms with your camera.'}
 ];
 // ?src=yt|tt|ig is passed to Google Play as utm_source (Play Console > acquisition reports).
 var src = new URLSearchParams(location.search).get('src') || 'web';
