@@ -1,0 +1,13 @@
+*{box-sizing:border-box}
+html{color:#372821;background:#fff7eb;font:17px/1.62 ui-rounded,"Avenir Next",system-ui,sans-serif;scroll-padding-top:2rem}
+body{margin:0 auto;max-width:760px;padding:clamp(15px,4vw,36px)}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-weight:700}
+nav{margin:0 0 26px}a{color:#006359;text-underline-offset:4px}a:hover{color:#99371b}
+header{background:#134e49;color:#fffaf1;padding:clamp(24px,6vw,50px);border-radius:32px;box-shadow:0 7px #0c3736;position:relative;overflow:hidden}
+header::after{content:"✦";font-size:6rem;line-height:1;position:absolute;right:18px;top:2px;color:#ffd575;transform:rotate(15deg)}
+header small{font-weight:bold;color:#ffe1a2;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(2rem,7vw,3.3rem);letter-spacing:-.055em;line-height:1.02;margin:.45em 0 .2em}
+header p{margin-bottom:0}section{margin:30px auto;padding:clamp(20px,5vw,36px);background:white;border-radius:26px;box-shadow:0 4px 0 #e6d6bf}
+h2,h3{line-height:1.2;color:#19554c;letter-spacing:-.025em;margin-bottom:.45em}
+h2:first-child,h3:first-child{margin-top:0}h3{margin-top:1.6em}p{margin:.45em 0 1em}section p:last-child{margin-bottom:0}
+footer{font-size:.88rem;padding:5px 0 24px}a{overflow-wrap:anywhere}
