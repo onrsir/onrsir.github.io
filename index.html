@@ -17,10 +17,14 @@
 html,body{margin:0;background:radial-gradient(circle at 50% 0,#2a2235,var(--bg) 60%) fixed;background-color:var(--bg);color:var(--fg);
   font-family:-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:480px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px 32px}
-header{text-align:center;margin-bottom:22px}
+header{position:relative;text-align:center;margin-bottom:22px}
 header img{width:96px;height:96px;border-radius:24px;box-shadow:0 0 40px #ff8a1f55}
 h1{font:400 34px/1 Russo,"Arial Black",sans-serif;margin:12px 0 4px}
 h1 b{font-weight:400;background:linear-gradient(var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+#languages{position:absolute;right:0;top:0;display:flex;border:1px solid #ffffff26;border-radius:14px;padding:3px;background:#111729}
+#languages button{font:400 13px Russo,sans-serif;border:none;background:none;cursor:pointer;color:#c4ccdd;border-radius:10px;padding:9px}
+#languages [aria-pressed=true]{background:var(--a);color:#201606}
+:focus-visible{outline:3px solid var(--a);outline-offset:4px}
 header p{margin:0;color:var(--mute);font-size:15px}
 .game{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:12px;margin:12px 0;
   text-decoration:none;color:inherit;box-shadow:0 0 0 1px #ffffff12}
@@ -30,37 +34,155 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .game p{margin:0;color:var(--mute);font-size:13px;line-height:1.35}
 .game span{flex:none;font:400 15px Russo,sans-serif;color:#1a1205;background:linear-gradient(var(--a),var(--b));
   border-radius:12px;padding:10px 14px;box-shadow:0 3px 0 #b85c00}
-.game .go{flex:none;text-align:center}
-.game .go span{display:block}
+.game .go{flex:none;text-align:center;width:84px}
+.game .go span{display:block;padding:10px 4px}
 .game svg{width:17px;height:17px;margin:9px 4px 0;vertical-align:top;fill:#3ddc84}
 .game .apple{fill:var(--fg)}
 .game .pre{font-size:12px;line-height:1.2;text-align:center}
+.game:hover{background:#1e2940;box-shadow:0 0 0 1px #ffc93c88}
+.game h2{overflow-wrap:anywhere;line-height:1.2}
+.game .pre{white-space:pre-line;padding:5px 3px}
+@media(max-width:420px){
+  .game{gap:10px;padding:10px}
+  .game img{width:58px;height:58px;border-radius:13px}
+  .game h2{font-size:16px}
+  .game .go{width:75px}
+}
+@media(max-width:365px){
+  main{padding-inline:10px}
+  .game{display:grid;grid-template-columns:52px 1fr 72px}
+  .game img{width:52px;height:52px}
+  .game div:not(.go){display:contents}
+  .game h2{grid-column:2;margin:0}
+  .game p{grid-column:1/-1}
+  .game .go{grid-area:1/3;width:72px}
+  #languages button{padding:8px 6px}
+}
 footer{margin-top:26px;text-align:center;color:var(--mute);font-size:13px}
 footer a{color:var(--mute)}
 </style></head><body><main>
-<header><img src="assets/logo.png" alt="Sir Games logo"><h1><b>SIR</b> GAMES</h1><p>Fast, fun mobile games. Free to play.</p></header>
+<header><div id="languages" role="group" aria-label="Language">
+<button type="button" lang="tr" aria-label="Türkçe" value="tr">TR</button>
+<button type="button" lang="en" aria-label="English" value="en">EN</button>
+</div><img src="assets/logo.png" alt="Sir Games logo"><h1><b>SIR</b> GAMES</h1><p>Fast, fun mobile games. Free to play.</p></header>
 <section id="games"></section>
-<footer>Contact: <a href="mailto:trsirgames@gmail.com">trsirgames@gmail.com</a></footer>
+<footer><span>Contact</span> · <a href="mailto:trsirgames@gmail.com">trsirgames@gmail.com</a></footer>
 </main>
 <script>
 // Add a game: one entry here + its 192px icon in assets/games/. Shown in this order.
 // ios: App Store id; adds the Apple logo and sends iPhone/iPad visitors to the App Store.
 // pre: true shows PRE-REGISTER instead of PLAY; remove it when the game launches.
 var GAMES = [
-  {id: 'com.sirgames.citybus', icon: 'citybus.png', name: 'Bus Simulator: Driving Games', pre: true,
-   text: 'Drive a city bus in Istanbul: snow, rain and night routes. Coming soon.'},
-  {id: 'com.sir.kickstorm', ios: '6833923648', icon: 'kickstorm.png', name: 'Kickstorm: Door Kick Action',
-   text: 'Kick doors, send goons flying! First-person ragdoll brawler.'},
-  {id: 'com.sir.convoyrush', icon: 'convoyrush.png', name: 'Convoy Rush',
-   text: 'Jump from truck to truck across a speeding convoy. Don’t touch the ground!'},
-  {id: 'com.onur.pressingUnderPressure', icon: 'pressingunderpressure.png', name: 'Pressing Under Pressure',
-   text: 'One button. Dozens of tricky commands. Keep your nerve and don’t press wrong.'},
-  {id: 'com.sirgames.nightclub', icon: 'nightclub.png', name: 'Nightclub Simulator: Bar & DJ',
-   text: 'Run your own nightclub: mix drinks, play DJ, check IDs and grow your club.'},
-  {id: 'com.sirgames.clutchkings', icon: 'clutchkings.png', name: 'Clutch Kings',
-   text: 'Run your own esports team. Sign stars, pick the map, call the buy and win the Major.'},
-  {id: 'com.sir.overexposed', icon: 'overexposed.png', name: 'Overexposed',
-   text: 'Snap a photo, step inside it. Bend impossible rooms with your camera.'}
+  {
+    "id": "com.sirgames.citybus",
+    "icon": "citybus.png",
+    "pre": true,
+    "en": {
+      "name": "Bus Simulator: Driving Games",
+      "text": "Drive through Istanbul in rain or snow. Pick up passengers and sell tickets."
+    },
+    "tr": {
+      "name": "Otobüs Oyunu: Bus Simulator",
+      "text": "Kar kış demeden İstanbul sokaklarında otobüs sür. Yolcu al, bilet sat."
+    }
+  },
+  {
+    "id": "com.sir.kickstorm",
+    "icon": "kickstorm.png",
+    "ios": "6833923648",
+    "en": {
+      "name": "Kickstorm: Door Kick Action",
+      "text": "Kick down doors and send thugs flying in first-person brawls."
+    },
+    "tr": {
+      "name": "Kickstorm: Tekme Aksiyonu",
+      "text": "Kapıları tekmeyle kır, karşına çıkanları tek vuruşta uçur!"
+    }
+  },
+  {
+    "id": "com.onur.pressingUnderPressure",
+    "icon": "pressingunderpressure.png",
+    "en": {
+      "name": "Pressing Under Pressure",
+      "text": "Tap, hold or keep your hands off the button. Decide before time runs out!"
+    },
+    "tr": {
+      "name": "Pressing Under Pressure",
+      "text": "Düğmeye bas, basılı tut ya da hiç dokunma. Süre dolmadan karar ver!"
+    }
+  },
+  {
+    "id": "com.onur.cozyTidy",
+    "icon": "cozytidy.png",
+    "en": {
+      "name": "Cozy Tidy: Room Sort Puzzle",
+      "text": "Match items in threes, clear the clutter and decorate your room at your own pace."
+    },
+    "tr": {
+      "name": "Cozy Tidy: Oda Düzenleme",
+      "text": "Eşyaları üçlü eşleştir, dağınıklığı topla ve odanı acele etmeden dekore et."
+    }
+  },
+  {
+    "id": "com.sir.convoyrush",
+    "icon": "convoyrush.png",
+    "en": {
+      "name": "Convoy Rush: Truck Parkour 3D",
+      "text": "Jump from truck to truck in a speeding convoy. Don’t touch the ground!"
+    },
+    "tr": {
+      "name": "Convoy Rush: Tır Atlama",
+      "text": "Hızla giden konvoyda tırdan tıra atla. Sakın yere değme!"
+    }
+  },
+  {
+    "id": "com.sir.rustwagon",
+    "icon": "rustwagon.png",
+    "en": {
+      "name": "Rustwagon: Rusty Time Machine",
+      "text": "Dig for fuel, repair your time machine and escape the machines hunting you."
+    },
+    "tr": {
+      "name": "Rustwagon: Paslı Zaman Aracı",
+      "text": "Kazı yapıp yakıt bul, paslı zaman makineni onar ve peşindeki makinelerden kaç."
+    }
+  },
+  {
+    "id": "com.sirgames.nightclub",
+    "icon": "nightclub.png",
+    "en": {
+      "name": "Nightclub Simulator: Bar & DJ",
+      "text": "Mix drinks, take over the DJ booth and check IDs as you grow your club."
+    },
+    "tr": {
+      "name": "Gece Kulübü Simülatörü: Bar DJ",
+      "text": "Kokteyl hazırla, DJ kabinine geç, kapıda kimlik kontrolü yap ve kulübünü büyüt."
+    }
+  },
+  {
+    "id": "com.sirgames.clutchkings",
+    "icon": "clutchkings.png",
+    "en": {
+      "name": "Clutch Kings: Esports Manager",
+      "text": "Build your esports team, sign stars and lead them to victory at the Major."
+    },
+    "tr": {
+      "name": "Clutch Kings: Espor Menajeri",
+      "text": "Espor takımını kur, yıldız oyuncuları transfer et ve Major şampiyonu ol."
+    }
+  },
+  {
+    "id": "com.sir.overexposed",
+    "icon": "overexposed.png",
+    "en": {
+      "name": "Overexposed: Illusion Puzzle",
+      "text": "Take a photo and place it in the world to turn it into a path through impossible rooms."
+    },
+    "tr": {
+      "name": "Overexposed: Illusion Puzzle",
+      "text": "Fotoğraf çek ve odanın içine yerleştir. Fotoğraf gerçeğe dönüşünce yeni yollar keşfet."
+    }
+  }
 ];
 // ?src=yt|tt|ig is passed to Google Play as utm_source (Play Console > acquisition reports).
 var src = new URLSearchParams(location.search).get('src') || 'web';
@@ -73,17 +195,43 @@ function logo(name, path) {
 var ANDROID = logo('Android', 'M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z');
 var APPLE = logo('Apple', 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701');
 var box = document.getElementById('games');
-GAMES.forEach(function (g) {
-  var a = document.createElement('a');
-  a.className = 'game';
-  a.href = g.ios && isIOS ? 'https://apps.apple.com/app/id' + g.ios
-    : 'https://play.google.com/store/apps/details?id=' + g.id + ref;
-  a.innerHTML = '<img alt=""><div><h2></h2><p></p></div><div class="go"><span>PLAY</span>' + ANDROID + (g.ios ? APPLE : '') + '</div>';
-  a.querySelector('img').src = 'assets/games/' + g.icon;
-  a.querySelector('h2').textContent = g.name;
-  a.querySelector('p').textContent = g.text;
-  if (g.pre) { var b = a.querySelector('span'); b.className = 'pre'; b.innerHTML = 'PRE-<br>REGISTER'; }
-  box.appendChild(a);
-});
+const copy = {
+  tr: { title: 'Sir Games - Ücretsiz mobil oyunlar', intro: 'Mobil oyunlarımızı ücretsiz oyna.',
+    language: 'Dil', games: 'Oyunlar', play: 'OYNA', pre: 'ÖN KAYIT', contact: 'İletişim', logo: 'Sir Games logosu' },
+  en: { title: 'Sir Games - Fast, fun mobile games', intro: 'Fast, fun mobile games. Free to play.',
+    language: 'Language', games: 'Games', play: 'PLAY', pre: 'PRE-\nREGISTER', contact: 'Contact', logo: 'Sir Games logo' }
+};
+const languages = document.getElementById('languages');
+function render(lang) {
+  const ui = copy[lang];
+  document.documentElement.lang = lang;
+  document.title = ui.title;
+  document.querySelector('header p').textContent = ui.intro;
+  document.querySelector('header img').alt = ui.logo;
+  document.querySelector('footer span').textContent = ui.contact;
+  document.querySelector('meta[name="description"]').content = ui.intro + ' ' + GAMES.map(g => g[lang].name.split(':')[0]).join(', ');
+  document.querySelector('meta[property="og:description"]').content = ui.intro;
+  languages.setAttribute('aria-label', ui.language);
+  for (const button of languages.children) button.setAttribute('aria-pressed', button.value === lang);
+  box.setAttribute('aria-label', ui.games);
+  box.replaceChildren();
+  for (const g of GAMES) {
+    const a = document.createElement('a');
+    a.className = 'game';
+    a.href = g.ios && isIOS ? 'https://apps.apple.com/app/id' + g.ios
+      : 'https://play.google.com/store/apps/details?id=' + g.id + '&hl=' + lang + ref;
+    a.innerHTML = '<img alt=""><div><h2></h2><p></p></div><div class="go"><span></span>' + ANDROID + (g.ios ? APPLE : '') + '</div>';
+    a.querySelector('img').src = 'assets/games/' + g.icon;
+    a.querySelector('h2').textContent = g[lang].name;
+    a.querySelector('p').textContent = g[lang].text;
+    const action = a.querySelector('span');
+    action.textContent = g.pre ? ui.pre : ui.play;
+    if (g.pre) action.className = 'pre';
+    box.appendChild(a);
+  }
+}
+const primary = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+render(/^tr(?:-|$)/i.test(primary) ? 'tr' : 'en');
+for (const button of languages.children) button.onclick = () => render(button.value);
 </script>
 </body></html>
